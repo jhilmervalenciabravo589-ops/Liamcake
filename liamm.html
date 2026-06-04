@@ -1,0 +1,828 @@
+html_content = """
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liamcake | Repostería Artesanal</title>
+    <style>
+        /* Variables de Color Estilo Pastelería Fina */
+        :root {
+            --primary-color: #4A2C11;
+            /* Chocolate oscuro */
+            --accent-color: #E07A5F;
+            /* Fresa / Salmón */
+            --bg-color: #FAF6F0;
+            /* Crema suave */
+            --card-bg: #FFFFFF;
+            /* Blanco puro */
+            --text-color: #5C4A3C;
+            /* Marrón suave */
+            --gold-color: #D4A373;
+            /* Dorado bizcocho */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: var(--card-bg);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(74, 44, 17, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* Secciones Principales */
+        section {
+            padding: 100px 20px 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Sección Inicio (Hero) */
+        #inicio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            min-height: 85vh;
+            padding-top: 140px;
+            background: linear-gradient(rgba(250, 246, 240, 0.8), rgba(250, 246, 240, 0.9)),
+                url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            border-radius: 0 0 30px 30px;
+        }
+
+        #inicio h1 {
+            font-size: 42px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        #inicio p {
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        .btn-cta {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            background-color: #c9654b;
+            transform: translateY(-2px);
+        }
+
+        /* Sección Postres (Catálogo) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #7a6a5d;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .btn-add-cart {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Sección Videos */
+        .video-container {
+            margin-top: 50px;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Sección Quiénes Somos */
+        .about-content {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            text-align: justify;
+        }
+
+        /* Sección Libro de Reclamaciones */
+        .reclamaciones-box {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .reclamaciones-box p {
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-color);
+            background-color: #fdfcfb;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Modal de la Canastita (Carrito) */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background-color: var(--card-bg);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .cart-header h3 {
+            color: var(--primary-color);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1eae1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 14px;
+            color: var(--primary-color);
+        }
+
+        .cart-item-info p {
+            font-size: 12px;
+            color: #7a6a5d;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-qty {
+            background-color: var(--bg-color);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-total-section {
+            border-top: 2px solid var(--bg-color);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebd58;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1500;
+            display: none;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: #d4c5b9;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            #inicio h1 {
+                font-size: 32px;
+            }
+
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="logo">Liam<span>cake</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#postres">Postres</a></li>
+                    <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                    <li><a href="#libro-reclamaciones">Libro de Reclamaciones</a></li>
+                </ul>
+            </nav>
+            <button class="cart-icon-container" onclick="toggleCart()">
+                🛒 Canastita
+                <span class="cart-badge" id="cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section id="inicio">
+        <h1>Bienvenidos a Liamcake</h1>
+        <p>Transformamos ingredientes simples en experiencias inolvidables. Descubre nuestra fina selección de
+            repostería artesanal preparada con amor y dedicación.</p>
+        <a href="#postres" class="btn-cta">Ver Catálogo de Postres</a>
+    </section>
+
+    <section id="postres">
+        <h2 class="section-title">Nuestros Postres</h2>
+        <div class="products-grid">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80"
+                    alt="Torta de Chocolate" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Torta de Chocolate Fudge</h3>
+                    <p class="product-desc">Bizcocho húmedo de cacao intenso cubierto con capas generosas de fudge
+                        casero de olla. El equilibrio perfecto.</p>
+                    <div class="product-price-row">
+                        <span class="product-price">S/ 45.00</span>
+                        <button class="btn-add-cart"
+                            onclick="addToCart('Torta de Chocolate Fudge', 45.00)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=500&q=80"
+                    alt="Pie de Limón" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Pie de Limón Artesanal</h3>
+                    <p class="product-desc">Base crujiente de galleta rellena con una crema de limón cítrica y
+                        equilibrada, coronada con merengue suizo dorado.</p>
+                    <div class="product-price-row">
+                        <span class="product-price">S/ 35.00</span>
+                        <button class="btn-add-cart"
+                            onclick="addToCart('Pie de Limón Artesanal', 35.00)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1558961317-1943622fe63c?auto=format&fit=crop&w=500&q=80"
+                    alt="Alfajores de Maicena" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Alfajores de Maicena (Docena)</h3>
+                    <p class="product-desc">Suaves alfajores que se deshacen en la boca, rellenos de nuestro manjar
+                        blanco de olla tradicional y azúcar impalpable.</p>
+                    <div class="product-price-row">
+                        <span class="product-price">S/ 20.00</span>
+                        <button class="btn-add-cart"
+                            onclick="addToCart('Alfajores de Maicena (Docena)', 20.00)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=500&q=80"
+                    alt="Keke Glaseado" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Glazed Loaf (Keke Glaseado)</h3>
+                    <p class="product-desc">Clásico queque de mantequilla horneado lentamente para mantener su humedad,
+                        bañado en un glaseado fino de vainilla.</p>
+                    <div class="product-price-row">
+                        <span class="product-price">S/ 25.00</span>
+                        <button class="btn-add-cart"
+                            onclick="addToCart('Glazed Loaf (Keke Glaseado)', 25.00)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="video-container">
+            <h3 style="color: var(--primary-color); margin-bottom: 15px;">Mira cómo preparamos la magia</h3>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Liamcake Video" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="quienes-somos">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <div class="about-content">
+            <p>En <strong>Liamcake</strong>, creemos que cada momento importante de la vida merece un toque dulce.
+                Nuestra historia comenzó en una pequeña cocina de Lima, movida por una pasión: transformar ingredientes
+                simples en experiencias inolvidables.</p>
+            <p>Nos especializamos en la repostería artesanal, donde cuidamos cada detalle, desde la frescura de nuestros
+                insumos hasta el último toque de decoración. Nuestro objetivo no es solo vender un postre, sino ser los
+                cómplices de tus celebraciones, tus antojos de fin de semana y esos detalles especiales que sorprenden a
+                quienes más quieres.</p>
+            <p>En Liamcake, combinamos la tradición con la dedicación, porque sabemos que un buen postre siempre cuenta
+                una historia. ¡Gracias por permitirnos ser parte de la tuya!</p>
+        </div>
+    </section>
+
+    <section id="libro-reclamaciones">
+        <h2 class="section-title">Libro de Reclamaciones</h2>
+        <div class="reclamaciones-box">
+            <p>Conforme al Código de Protección y Defensa del Consumidor de Perú, ponemos a su disposición nuestro Libro
+                de Reclamaciones Virtual.</p>
+
+            <form onsubmit="alert('Reclamo registrado con éxito. Se le enviará una copia a su correo.'); return false;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" class="form-control" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label>DNI / CE</label>
+                        <input type="text" class="form-control" required placeholder="Número de documento">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" class="form-control" required placeholder="Ej. 999888777">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" class="form-control" required placeholder="Ej. juan@correo.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Registro</label>
+                    <select class="form-control" required>
+                        <option value="Reclamo">Reclamo (Disconformidad relacionada al producto)</option>
+                        <option value="Queja">Queja (Malestar por la atención o servicio)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Detalle del Reclamo o Queja</label>
+                    <textarea class="form-control" rows="4" required
+                        placeholder="Escriba detalladamente lo sucedido..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Registro a INDECOPI</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Tu Canastita</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cart-items-container">
+            <p style="text-align: center; color: #a49385; margin-top: 30px;" id="empty-cart-msg">Tu canastita está
+                vacía.</p>
+        </div>
+
+        <div class="cart-total-section">
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <span id="cart-total-price">S/ 0.00</span>
+            </div>
+            <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
+                💬 Hacer Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Liamcake. Todos los derechos reservados. Repostería Fina Artesanal - Lima, Perú.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        const WHATSAPP_NUMBER = "51912540330"; // Cambia este número por tu número real de WhatsApp de Liamcake
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('active');
+            document.getElementById('cart-overlay').classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQuantity(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            container.innerHTML = "";
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #a49385; margin-top: 30px;">Tu canastita está vacía.</p>';
+                badge.innerText = "0";
+                totalPriceEl.innerText = "S/ 0.00";
+                return;
+            }
+
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                totalItems += item.quantity;
+                totalPrice += (item.price * item.quantity);
+
+                const itemEl = document.createElement('div');
+                itemEl.classList.add('cart-item');
+                itemEl.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>S/ ${item.price.toFixed(2)} x ${item.quantity}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="btn-qty" onclick="changeQuantity('${item.name}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="btn-qty" onclick="changeQuantity('${item.name}', 1)">+</button>
+                    </div>
+                `;
+                container.appendChild(itemEl);
+            });
+
+            badge.innerText = totalItems;
+            totalPriceEl.innerText = `S/ ${totalPrice.toFixed(2)}`;
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Tu canastita está vacía. Añade un postre antes de hacer tu pedido.");
+                return;
+            }
+
+            let message = "¡Hola Liamcake! 🍰\\nQuiero realizar el siguiente pedido:\\n\\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                message += `• *${item.quantity}x* ${item.name} (S/ ${subtotal.toFixed(2)})\\n`;
+                total += subtotal;
+            });
+
+            message += `\\n*Total a Pagar:* S/ ${total.toFixed(2)}\\n\\nPor favor, confirmen disponibilidad y método de entrega. ✨`;
+
+            // Codificar el texto para la URL de WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            // Redirigir a WhatsApp
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+
+</html>
+"""
+
+with open("liamcake_pagina_web.html", "w", encoding="utf-8") as file:
+file.write(html_content)
+print("File successfully created!")
